@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Digital IRT — Belajar & Cuan Produk Digital dari Rumah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE7D6',
+                            300: '#E2D4B7',
+                        },
+                        sage: {
+                            50: '#F2F6F3',
+                            100: '#E1ECE4',
+                            500: '#5C7C65',
+                            600: '#4A6652',
+                            700: '#3B5242',
+                        },
+                        terra: {
+                            50: '#FDF5F2',
+                            100: '#FAE6DF',
+                            400: '#E08A6B',
+                            500: '#D17252',
+                            600: '#B85B3C',
+                        },
+                        navy: {
+                            800: '#243042',
+                            900: '#18212F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-navy-900 font-sans antialiased selection:bg-terra-100 selection:text-terra-600">
+
+    <!-- ==================== NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-sage-500 text-white flex items-center justify-center shadow-sm group-hover:bg-sage-600 transition">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-lg tracking-tight text-navy-900 block leading-none">Ruang Digital IRT</span>
+                    <span class="text-[11px] font-medium text-sage-600">Teman Cuan dari Rumah</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-navy-800">
+                <a href="#roadmap" class="hover:text-terra-500 transition">Alur Belajar (4 Step)</a>
+                <a href="#katalog" class="hover:text-terra-500 transition">Katalog Produk</a>
+                <a href="#tutorial" class="hover:text-terra-500 transition">Video Cara Upload</a>
+            </nav>
+
+            <!-- Progress Pill Indicator -->
+            <div class="flex items-center gap-3">
+                <button onclick="scrollToSection('roadmap')" class="flex items-center gap-2 bg-white border border-cream-200 hover:border-sage-500 px-3 py-1.5 rounded-full shadow-xs transition">
+                    <div class="w-2.5 h-2.5 rounded-full bg-sage-500 animate-pulse"></div>
+                    <span class="text-xs font-semibold text-navy-800">Progres: <span id="nav-progress-text" class="text-sage-600">0%</span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-cream-200">
+        <!-- Decorative Soft Blobs -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-terra-100/60 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -left-24 w-72 h-72 bg-sage-100/70 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Warm Welcome Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terra-50 border border-terra-100 text-terra-600 text-xs sm:text-sm font-semibold mb-5">
+                    <i data-lucide="heart" class="w-4 h-4 fill-terra-400 text-terra-400"></i>
+                    <span>Portal Belajar & Produk Digital Khusus Ibu Rumah Tangga</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-navy-900 leading-tight mb-5">
+                    Mulai Cuan dari Rumah Sambil Tetap Fokus Mengurus Keluarga
+                </h1>
+
+                <!-- Empathetic Subheadline -->
+                <p class="text-base sm:text-lg text-navy-800/80 leading-relaxed mb-8 max-w-2xl mx-auto">
+                    Nggak perlu bingung mulai dari mana, Bun. Semua materi, ide produk digital siap pakai, hingga <strong>video tutorial cara upload produk langkah demi langkah</strong> sudah dirapikan di sini.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                    <a href="#roadmap" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm sm:text-base shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 transition">
+                        <span>Mulai dari Step 1</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#tutorial" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-navy-900 border border-cream-300 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition">
+                        <i data-lucide="play-circle" class="w-5 h-5 text-terra-500"></i>
+                        <span>Tonton Video Cara Upload</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Overall Progress Card -->
+            <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl p-4 sm:p-5 border border-cream-200 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="award" class="w-5 h-5 text-terra-500"></i>
+                        <span class="text-sm font-bold text-navy-900">Jejak Belajar Bunda Hari Ini</span>
+                    </div>
+                    <span id="hero-progress-label" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sage-50 text-sage-700">0 dari 8 Materi Selesai</span>
+                </div>
+                <div class="w-full h-3 bg-cream-100 rounded-full overflow-hidden">
+                    <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-sage-500 to-terra-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between mt-2.5 text-xs text-navy-800/70">
+                    <span id="motivation-quote">Yuk mulai pelan-pelan dari Step 1, pasti bisa!</span>
+                    <button onclick="resetProgress()" class="text-terra-600 hover:underline font-medium">Reset Progres</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STEP-BY-STEP ROADMAP ==================== -->
+    <section id="roadmap" class="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-terra-500 block mb-1">Peta Jalan Pemula</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">Belajar Bertahap Biar Nggak Kewalahan</h2>
+            </div>
+            <p class="text-sm text-navy-800/75 max-w-md">
+                Klik salah satu <strong>Step</strong> di bawah untuk melihat panduan, materi yang perlu diunduh, dan menandai step yang sudah Bunda selesaikan.
+            </p>
+        </div>
+
+        <!-- Step Selector Tabs (Mobile Scrollable / Desktop Grid) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8" id="step-tabs-container">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Active Step Detail Panel -->
+        <div id="step-detail-panel" class="bg-white rounded-3xl border border-cream-200 p-5 sm:p-8 shadow-sm transition-all">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== VIDEO TUTORIAL INTERAKTIF ==================== -->
+    <section id="tutorial" class="py-12 sm:py-16 bg-cream-100/70 border-y border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="max-w-2xl mb-8">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold mb-2">
+                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                    <span>Panduan Praktik Langsung</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-2">Video Tutorial: Cara Upload & Jualan dari HP</h2>
+                <p class="text-sm sm:text-base text-navy-800/80">
+                    Pilih materi video di bawah. Tersedia simulasi layar langkah demi langkah, poin ringkasan, dan <em>checklist</em> praktik langsung.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left/Top: Video Player & Practice Checklist (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-sm">
+                    <!-- Simulated Interactive Video Screen -->
+                    <div id="video-player-screen" class="relative aspect-video bg-navy-900 text-white p-5 sm:p-8 flex flex-col justify-between overflow-hidden select-none">
+                        <!-- Top Bar inside Video -->
+                        <div class="flex items-center justify-between z-10">
+                            <span id="video-badge" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-xs font-semibold text-cream-100">
+                                Materi 1 dari 4
+                            </span>
+                            <span id="video-duration" class="text-xs font-mono bg-black/40 px-2.5 py-1 rounded-lg">04:25</span>
+                        </div>
+
+                        <!-- Center Visual / Animated Slide Simulation -->
+                        <div id="video-visual-stage" class="my-auto text-center z-10 max-w-md mx-auto">
+                            <!-- Dynamic slide content -->
+                        </div>
+
+                        <!-- Bottom Controls -->
+                        <div class="z-10 space-y-2.5">
+                            <!-- Progress Bar -->
+                            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" onclick="seekSimulation(event)">
+                                <div id="video-sim-progress" class="h-full bg-terra-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <button onclick="toggleVideoPlay()" id="video-play-btn" class="w-10 h-10 rounded-full bg-terra-500 hover:bg-terra-600 text-white flex items-center justify-center shadow-md transition">
+                                        <i data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>
+                                    </button>
+                                    <button onclick="nextVideoSlide()" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-medium transition flex items-center gap-1">
+                                        <span>Slide Berikutnya</span>
+                                        <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <span id="video-status-text" class="text-xs text-cream-200">Klik Play untuk simulasi materi</span>
+                            </div>
+                        </div>
+
+                        <!-- Decorative Background Glow -->
+                        <div class="absolute -bottom-16 -right-16 w-64 h-64 bg-sage-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                    </div>
+
+                    <!-- Video Summary & Interactive Checklist -->
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                            <div>
+                                <h3 id="active-video-title" class="font-serif text-xl font-bold text-navy-900"></h3>
+                                <p id="active-video-desc" class="text-sm text-navy-800/75 mt-1"></p>
+                            </div>
+                            <button id="mark-video-btn" onclick="toggleCurrentVideoComplete()" class="px-4 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 shrink-0">
+                                <!-- Filled via JS -->
+                            </button>
+                        </div>
+
+                        <!-- Poin Ringkasan -->
+                        <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200 mb-5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2.5 flex items-center gap-1.5">
+                                <i data-lucide="list-checks" class="w-4 h-4"></i>
+                                <span>Checklist Praktik Langsung (Bisa Dicentang):</span>
+                            </h4>
+                            <div id="video-checklist-container" class="space-y-2.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Template / File Helper Button -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-cream-200">
+                            <span class="text-xs text-navy-800/70">Butuh file pendukung untuk materi video ini?</span>
+                            <button id="video-resource-btn" onclick="openVideoResourceModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold text-xs flex items-center justify-center gap-2 transition">
+                                <i data-lucide="folder-down" class="w-4 h-4"></i>
+                                <span id="video-resource-label">Akses Template Pendukung</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right/Bottom: Playlist Materi Video (5 cols) -->
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-bold text-sm text-navy-900">Daftar Materi Video (4 Modul)</h3>
+                        <span class="text-xs text-sage-600 font-medium">Klik untuk memutar</span>
+                    </div>
+                    <div id="video-playlist-container" class="space-y-3">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KATALOG PRODUK DIGITAL VARIATIF ==================== -->
+    <section id="katalog" class="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-wider text-terra-500 block mb-1">Koleksi Produk & Aset Siap Pakai</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 mb-3">Katalog Produk Digital Variatif untuk IRT</h2>
+            <p class="text-sm sm:text-base text-navy-800/75">
+                Bisa dipakai sendiri untuk merapikan urusan rumah tangga, atau dijadikan inspirasi & produk digital untuk dijual kembali di toko Bunda.
+            </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar" id="catalog-filters">
+            <!-- Populated via JS -->
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="catalog-grid">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-900 text-cream-100 py-10 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-terra-400"></i>
+                    <span class="font-serif font-bold text-lg text-white">Ruang Digital IRT</span>
+                </div>
+                <p class="text-xs text-cream-200/70">Mendampingi Ibu Rumah Tangga bertumbuh dan produktif dari rumah.</p>
+            </div>
+            <div class="text-xs text-cream-200/60">
+                Progres belajar tersimpan otomatis di browser HP/Laptop Bunda.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL PRODUK & AKSES FILE ==================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-cream-200 animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div id="modal-banner" class="p-6 text-white relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 text-white flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-2"></span>
+                <h3 id="modal-title" class="font-serif text-2xl font-bold leading-snug"></h3>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-4">
+                <p id="modal-desc" class="text-sm text-navy-800/85 leading-relaxed"></p>
+
+                <div class="bg-cream-50 rounded-2xl p-4 border border-cream-200">
+                    <span class="text-xs font-bold text-navy-900 block mb-2">Yang Bunda Dapatkan di Dalam Paket:</span>
+                    <ul id="modal-includes" class="space-y-1.5 text-xs text-navy-800/85">
+                        <!-- Populated via JS -->
+                    </ul>
+                </div>
+
+                <!-- Simulated Access Notification Box -->
+                <div id="modal-toast" class="hidden p-3.5 rounded-2xl bg-sage-50 border border-sage-200 text-sage-800 text-xs flex items-center gap-2.5">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 text-sage-600 shrink-0"></i>
+                    <span id="modal-toast-text">File berhasil disiapkan!</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button onclick="simulateDownload()" class="flex-1 py-3 px-4 rounded-xl bg-terra-500 hover:bg-terra-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Akses / Unduh File</span>
+                    </button>
+                    <button onclick="copyProductTemplate()" class="py-3 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-navy-900 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Salin Deskripsi Jualan</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. DATA ROADMAP (4 STEP) ---
+        const roadmapSteps = [
+            {
+                id: 'step-1',
+                stepNum: 'Step 1',
+                title: 'Persiapan & Mindset Pemula',
+                shortTitle: 'Persiapan Awal',
+                icon: 'compass',
+                color: 'sage',
+                subtitle: 'Bangun pondasi yang tenang tanpa mengganggu waktu bersama anak dan keluarga.',
+                description: 'Sebelum mulai membuat atau menjual produk digital, Bunda perlu meluruskan niat, mengatur jadwal harian yang realistis (cukup 1-2 jam saat anak tidur), dan menyiapkan alat tempur sederhana cukup dari HP.',
+                deliverables: [
+                    { name: 'E-Book Panduan Awal IRT Melek Digital', type: 'PDF • 24 Halaman', actionFilter: 'E-Book Panduan' },
+                    { name: 'Checklist Persiapan Akun & Aplikasi HP', type: 'Checklist Interaktif', actionFilter: 'Planner & Rumah Tangga' },
+                    { name: 'Template Perencanaan Jadwal Harian IRT', type: 'Canva & PDF', actionFilter: 'Planner & Rumah Tangga' }
+                ],
+                tip: 'Kunci sukses IRT bukan kerja 8 jam nonstop, tapi konsisten 45-60 menit setiap hari.'
+            },
+            {
+                id: 'step-2',
+                stepNum: 'Step 2',
+                title: 'Katalog Ide & Produk Digital Variatif',
+                shortTitle: 'Ide & Produk',
+                icon: 'layers',
+                color: 'terra',
+                subtitle: 'Pilih jenis produk digital yang paling dekat dengan keseharian Bunda.',
+                description: 'Produk digital tidak melulu soal bisnis rumit. Bunda bisa mulai dari lembar aktivitas anak (printable), catatan keuangan rumah tangga, meal planner mingguan, hingga template desain Canva siap pakai.',
+                deliverables: [
+                    { name: 'Bank 1.000+ Ide Produk Digital Laris', type: 'Database / E-Book', actionFilter: 'E-Book Panduan' },
+                    { name: 'Bundle Worksheet Anak Printable (PAUD-TK)', type: 'PDF Siap Cetak', actionFilter: 'Worksheet Anak' },
+                    { name: 'Sistem Rumah: Meal Planner & Budget Tracker', type: 'Spreadsheet & PDF', actionFilter: 'Planner & Rumah Tangga' },
+                    { name: '100+ Template Canva Siap Pakai & Edit', type: 'Link Template Canva', actionFilter: 'Template Desain' }
+                ],
+                tip: 'Pilih 1 kategori produk dulu yang paling Bunda kuasai agar tidak bingung saat promosi.'
+            },
+            {
+                id: 'step-3',
+                stepNum: 'Step 3',
+                title: 'Setup Toko & Cara Upload Produk',
+                shortTitle: 'Setup & Upload',
+                icon: 'store',
+                color: 'sage',
+                subtitle: 'Buka toko digital gratis di Lynk.id & upload produk pertamamu dalam 15 menit.',
+                description: 'Di tahap ini Bunda akan mempraktikkan cara membuat halaman toko digital yang rapi, mengunggah file PDF atau tautan Google Drive/Canva, menentukan harga psikologis, serta menulis deskripsi yang bikin pembeli yakin.',
+                deliverables: [
+                    { name: 'Panduan Setting Profil & Tampilan Lynk.id', type: 'Video Tutorial #1', videoIndex: 0 },
+                    { name: 'Tutorial Upload File PDF & Link Produk', type: 'Video Tutorial #2', videoIndex: 1 },
+                    { name: 'Formula Copywriting Deskripsi Produk', type: 'Template Teks', actionFilter: 'E-Book Panduan' }
+                ],
+                tip: 'Pastikan akses link Google Drive atau Canva sudah diubah menjadi "Anyone with the link can view" sebelum di-upload.'
+            },
+            {
+                id: 'step-4',
+                stepNum: 'Step 4',
+                title: 'Promosi & Konten Dari Rumah',
+                shortTitle: 'Promosi & Konten',
+                icon: 'megaphone',
+                color: 'terra',
+                subtitle: 'Datangkan pembeli secara organik lewat konten santai tanpa harus joget-joget.',
+                description: 'Pelajari cara membuat konten edukasi dan cerita keseharian (storytelling) di Instagram Reels & Threads yang relevan dengan sesama ibu-ibu, plus cara membalas komentar dan DM agar mengalir menjadi transaksi.',
+                deliverables: [
+                    { name: 'Panduan Konten Organik Instagram & Threads', type: 'E-Book & Kalender', actionFilter: 'E-Book Panduan' },
+                    { name: 'Video Bikin Konten Simpel Sambil Momong', type: 'Video Tutorial #4', videoIndex: 3 },
+                    { name: '30 Ide Hook & Skrip Balas DM Pembeli', type: 'Template Teks', actionFilter: 'Template Desain' }
+                ],
+                tip: 'Tunjukkan manfaat produk lewat video singkat saat Bunda atau si kecil sedang memakainya langsung.'
+            }
+        ];
+
+        // --- 2. DATA VIDEO TUTORIAL INTERAKTIF ---
+        const videoTutorials = [
+            {
+                id: 'vid-1',
+                number: 'Video 1',
+                title: 'Cara Daftar & Setting Profil Toko Digital (Lynk.id)',
+                duration: '04:25',
+                desc: 'Langkah awal membuat akun toko digital gratis dari HP, mengatur foto profil, bio yang jelas, serta menghubungkan rekening pencairan dana.',
+                resourceTitle: 'Checklist Bio & Nama Toko Estetik',
+                slides: [
+                    { badge: 'Langkah 1', heading: 'Buka Browser & Daftar Gratis', text: 'Masuk ke halaman pendaftaran Lynk.id, gunakan email aktif Bunda dan buat username toko yang mudah diingat.' },
+                    { badge: 'Langkah 2', heading: 'Lengkapi Foto & Bio Toko', text: 'Pasang foto yang ramah dan tulis bio singkat: "Berbagi Worksheet Anak & Planner Rumah Tangga".' },
+                    { badge: 'Langkah 3', heading: 'Atur Metode Pembayaran', text: 'Masukkan nomor rekening bank atau e-wallet Bunda di menu Payout agar hasil penjualan cair otomatis.' }
+                ],
+                checklist: [
+                    'Sudah membuat akun dan verifikasi email toko digital',
+                    'Sudah memasang foto profil dan menulis bio yang jelas',
+                    'Sudah mengatur rekening bank / e-wallet untuk pencairan'
+                ]
+            },
+            {
+                id: 'vid-2',
+                number: 'Video 2',
+                title: 'Cara Upload Produk Digital & File PDF/Link',
+                duration: '06:10',
+                desc: 'Tutorial lengkap mengunggah produk digital (Digital Product), memasang gambar cover, mengatur harga coret, dan menyematkan link akses.',
+                resourceTitle: 'Template Deskripsi Produk Siap Copy-Paste',
+                slides: [
+                    { badge: 'Langkah 1', heading: 'Klik "Add New Block" -> Digital Product', text: 'Pilih jenis produk digital agar sistem otomatis mengirimkan file setelah pembeli selesai membayar.' },
+                    { badge: 'Langkah 2', heading: 'Upload Cover & Isi Deskripsi', text: 'Unggah gambar cover produk yang jelas, tuliskan manfaat produk dengan poin-poin yang mudah dibaca.' },
+                    { badge: 'Langkah 3', heading: 'Masukkan File PDF / Link Akses', text: 'Tempelkan link Google Drive atau Template Canva (pastikan akses publik aktif), lalu klik Publish!' }
+                ],
+                checklist: [
+                    'Sudah menyiapkan file PDF / link akses yang tidak terkunci',
+                    'Sudah mengisi judul, harga, dan deskripsi produk',
+                    'Sudah mengetes klik link toko sendiri dari HP lain'
+                ]
+            },
+            {
+                id: 'vid-3',
+                number: 'Video 3',
+                title: 'Cara Desain Cover Produk Menarik di Canva dari HP',
+                duration: '05:40',
+                desc: 'Rahasia membuat mockup dan cover produk digital yang terlihat profesional dan estetik hanya bermodalkan aplikasi Canva gratis di HP.',
+                resourceTitle: 'Link 15 Template Cover Produk Canva',
+                slides: [
+                    { badge: 'Langkah 1', heading: 'Gunakan Ukuran Rasio 4:5 atau 1:1', text: 'Buka aplikasi Canva di HP, pilih ukuran kiriman Instagram (1080x1350 px) agar tampil penuh dan jelas di HP pembeli.' },
+                    { badge: 'Langkah 2', heading: 'Gunakan Mockup Tablet / Buku', text: 'Masukkan screenshot isi produk Bunda ke dalam bingkai (Frame) mockup agar terlihat nyata.' },
+                    { badge: 'Langkah 3', heading: 'Pilih Font Besar & Warna Lembut', text: 'Gunakan maksimal 2 jenis font yang terbaca jelas dari layar kecil dan simpan sebagai PNG.' }
+                ],
+                checklist: [
+                    'Sudah menginstal aplikasi Canva di HP',
+                    'Sudah mencoba memasukkan isi produk ke bingkai mockup',
+                    'Sudah menyimpan desain cover dalam format PNG jernih'
+                ]
+            },
+            {
+                id: 'vid-4',
+                number: 'Video 4',
+                title: 'Cara Bikin Konten Promosi Simpel Sambil Momong',
+                duration: '05:15',
+                desc: 'Ide rekam video pendek (faceless / tanpa wajah) berdurasi 7-10 detik saat menemani anak bermain atau mencatat keuangan rumah.',
+                resourceTitle: 'Bank 30 Hook Konten & Ide Reels IRT',
+                slides: [
+                    { badge: 'Langkah 1', heading: 'Rekam Aktivitas Nyata (7 Detik)', text: 'Rekam tangan Bunda saat mencetak worksheet atau mencentang meal planner di meja makan.' },
+                    { badge: 'Langkah 2', heading: 'Tambahkan Teks Masalah & Solusi', text: 'Tulis teks: "Semenjak pakai planner ini, belanja bulanan jadi lebih hemat dan nggak bingung masak apa."' },
+                    { badge: 'Langkah 3', heading: 'Arahkan ke Link di Bio', text: 'Tutup dengan ajakan ramah: "Yang mau samaan filenya, cek link di bio ya Bun!"' }
+                ],
+                checklist: [
+                    'Sudah merekam 1 stok video aktivitas (5-10 detik) di galeri HP',
+                    'Sudah menulis caption singkat dengan ajakan klik link bio',
+                    'Sudah memposting 1 konten perdana di Instagram / Threads'
+                ]
+            }
+        ];
+
+        // --- 3. DATA KATALOG PRODUK DIGITAL VARIATIF ---
+        const digitalProducts = [
+            {
+                id: 'prod-1',
+                title: 'E-Book Panduan Awal: Cuan Produk Digital untuk IRT',
+                category: 'E-Book Panduan',
+                badge: 'Wajib Pemula',
+                colorClass: 'bg-sage-600',
+                icon: 'book-open',
+                desc: 'Panduan lengkap bahasa ringan dari nol untuk Ibu Rumah Tangga memahami cara kerja produk digital, riset kebutuhan pasar, hingga menghasilkan penjualan pertama.',
+                includes: [
+                    'E-Book PDF 35 Halaman (Bisa dibaca nyaman di HP)',
+                    'Peta jalan 14 hari pertama mulai dari nol',
+                    'Kamus istilah dunia digital marketing untuk pemula'
+                ],
+                copyText: '✨ Mau mulai produktif dari rumah tanpa ninggalin kewajiban ngurus keluarga? Panduan Awal Produk Digital khusus IRT ini bantu Bunda paham langkah demi langkah dari nol!'
+            },
+            {
+                id: 'prod-2',
+                title: '1.000+ Bank Ide Produk Digital Siap Eksekusi',
+                category: 'E-Book Panduan',
+                badge: 'Best Seller',
+                colorClass: 'bg-terra-500',
+                icon: 'lightbulb',
+                desc: 'Nggak akan kehabisan ide lagi! Berisi lebih dari 1.000 ide produk digital yang dikelompokkan berdasarkan hobi dan keseharian ibu rumah tangga.',
+                includes: [
+                    'Daftar 1.000+ ide terbagi dalam 15 kategori niche',
+                    'Rekomendasi format file terbaik untuk tiap ide',
+                    'Tips menentukan harga jual yang pas di kantong pembeli'
+                ],
+                copyText: '💡 Bingung mau jualan produk digital apa? Cek 1.000+ Bank Ide Produk Digital ini! Tinggal pilih yang paling sesuai sama keseharian Bunda.'
+            },
+            {
+                id: 'prod-3',
+                title: 'Mega Bundle Worksheet Anak Printable (Usia 2-6 Tahun)',
+                category: 'Worksheet Anak',
+                badge: 'Siap Cetak / Jual',
+                colorClass: 'bg-amber-600',
+                icon: 'shapes',
+                desc: 'Kumpulan 150+ lembar aktivitas edukasi anak bebas screen-time: menebalkan garis, mengenal huruf hijaiyah & alfabet, berhitung, hingga mewarnai.',
+                includes: [
+                    '150+ Halaman PDF ukuran A4 siap cetak di rumah',
+                    'Materi motorik halus, logika dasar, dan kreativitas',
+                    'Bisa langsung dipakai anak atau dijadikan bonus produk'
+                ],
+                copyText: '🖍️ Kurangi screen-time si kecil dengan aktivitas seru di rumah! Paket 150+ Worksheet Anak Printable siap cetak, tinggal print dan mainkan bersama.'
+            },
+            {
+                id: 'prod-4',
+                title: 'Sistem Rumah: Meal Planner & Budget Tracker IRT',
+                category: 'Planner & Rumah Tangga',
+                badge: 'Favorit Bunda',
+                colorClass: 'bg-sage-700',
+                icon: 'calendar-heart',
+                desc: 'Solusi anti-pusing mikirin "besok masak apa" dan keuangan bulanan yang sering bocor halus. Dilengkapi daftar belanja mingguan otomatis.',
+                includes: [
+                    'Template Weekly Meal Planner & Daftar Belanja',
+                    'Budget Tracker Keuangan Rumah Tangga (PDF & Spreadsheet)',
+                    'Checklist jadwal beres-beres rumah harian & mingguan'
+                ],
+                copyText: '🏡 Atur menu masakan mingguan & anggaran belanja rumah tangga jadi jauh lebih rapi dan hemat dengan Sistem Rumah Planner & Budget Tracker!'
+            },
+            {
+                id: 'prod-5',
+                title: '100+ Template Canva Konten & Cover Produk Estetik',
+                category: 'Template Desain',
+                badge: 'Tinggal Edit di HP',
+                colorClass: 'bg-terra-600',
+                icon: 'palette',
+                desc: 'Hemat waktu desain berjam-jam! Tinggal ganti tulisan, warna, dan foto produk lewat aplikasi Canva gratis di HP dalam hitungan menit.',
+                includes: [
+                    '50 Template Feed & Carousel Instagram Edukasi',
+                    '30 Template Cover & Mockup Produk Digital',
+                    '20 Template Story Promosi Interaktif'
+                ],
+                copyText: '🎨 Nggak jago desain bukan halangan! Pakai 100+ Template Canva Estetik ini, tinggal ganti teks lewat HP langsung siap posting.'
+            },
+            {
+                id: 'prod-6',
+                title: 'Jurnal Ramadhan & Ibadah Harian Keluarga',
+                category: 'Worksheet Anak',
+                badge: 'Edisi Keluarga',
+                colorClass: 'bg-emerald-700',
+                icon: 'moon-star',
+                desc: 'Tracker ibadah harian untuk Bunda dan poster reward puasa untuk anak agar suasana rumah semakin hangat dan penuh semangat kebaikan.',
+                includes: [
+                    'Tracker Tilawah & Mutabaah Harian Bunda',
+                    'Poster Misi Puasa & Sedekah Anak Printable',
+                    'Planner Menu Sahur & Berbuka 30 Hari'
+                ],
+                copyText: '🌙 Bikin target ibadah keluarga makin terarah dengan Jurnal Ibadah & Poster Misi Anak Printable. Estetik dan ramah anak!'
+            }
+        ];
+
+        // --- 4. STATE MANAGEMENT (LOCALSTORAGE) ---
+        const STORAGE_KEY = 'ruang_digital_irt_state_v1';
+        let appState = {
+            activeStepIndex: 0,
+            completedSteps: [],
+            completedVideos: [],
+            checkedVideoTasks: {},
+            activeVideoIndex: 0,
+            selectedCategory: 'Semua'
+        };
+
+        // Load state from localStorage
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Gagal memuat progres tersimpan:', e);
+            }
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                updateProgressUI();
+            } catch (e) {
+                console.warn('Gagal menyimpan progres:', e);
+            }
+        }
+
+        function resetProgress() {
+            appState.completedSteps = [];
+            appState.completedVideos = [];
+            appState.checkedVideoTasks = {};
+            saveState();
+            renderRoadmap();
+            renderVideoSection();
+        }
+
+        // --- 5. PROGRESS TRACKER UI ---
+        function updateProgressUI() {
+            const totalItems = roadmapSteps.length + videoTutorials.length; // 4 steps + 4 videos = 8 items
+            const completedCount = appState.completedSteps.length + appState.completedVideos.length;
+            const percentage = Math.round((completedCount / totalItems) * 100);
+
+            document.getElementById('nav-progress-text').textContent = `${percentage}%`;
+            document.getElementById('hero-progress-label').textContent = `${completedCount} dari ${totalItems} Materi Selesai`;
+            document.getElementById('hero-progress-bar').style.width = `${percentage}%`;
+
+            const quoteEl = document.getElementById('motivation-quote');
+            if (percentage === 0) {
+                quoteEl.textContent = 'Yuk mulai pelan-pelan dari Step 1, pasti bisa!';
+            } else if (percentage < 50) {
+                quoteEl.textContent = 'Langkah awal yang hebat, Bun! Lanjutkan sedikit demi sedikit.';
+            } else if (percentage < 100) {
+                quoteEl.textContent = 'MasyaAllah, sudah setengah jalan lebih! Semangat praktik ya Bun.';
+            } else {
+                quoteEl.textContent = 'Selamat Bunda! Semua materi dasar sudah selesai dipelajari 🎉';
+            }
+        }
+
+        // --- 6. RENDER STEP-BY-STEP ROADMAP ---
+        function renderRoadmap() {
+            const tabsContainer = document.getElementById('step-tabs-container');
+            tabsContainer.innerHTML = roadmapSteps.map((step, idx) => {
+                const isActive = appState.activeStepIndex === idx;
+                const isDone = appState.completedSteps.includes(step.id);
+
+                return `
+                    <button onclick="selectStep(${idx})"
+                        class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between relative
+                        ${isActive
+                            ? 'bg-navy-900 text-white border-navy-900 shadow-md'
+                            : 'bg-white hover:bg-cream-100 text-navy-900 border-cream-200'}">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full
+                                ${isActive ? 'bg-terra-500 text-white' : 'bg-cream-100 text-navy-800'}">
+                                ${step.stepNum}
+                            </span>
+                            ${isDone
+                                ? `<span class="flex items-center gap-1 text-[11px] font-bold text-emerald-400"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>`
+                                : `<i data-lucide="${step.icon}" class="w-4 h-4 ${isActive ? 'text-cream-200' : 'text-navy-800/50'}"></i>`
+                            }
+                        </div>
+                        <span class="font-bold text-sm leading-snug block">${step.shortTitle}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // Render Active Step Detail
+            const currentStep = roadmapSteps[appState.activeStepIndex];
+            const isStepDone = appState.completedSteps.includes(currentStep.id);
+            const panel = document.getElementById('step-detail-panel');
+
+            panel.innerHTML = `
+                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                    <div class="space-y-4 flex-1">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full bg-terra-100 text-terra-600 text-xs font-bold">${currentStep.stepNum}</span>
+                            ${isStepDone ? '<span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Sudah Dipelajari</span>' : ''}
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900">${currentStep.title}</h3>
+                        <p class="text-sm sm:text-base font-medium text-sage-700">${currentStep.subtitle}</p>
+                        <p class="text-sm text-navy-800/80 leading-relaxed">${currentStep.description}</p>
+
+                        <!-- Tip Box -->
+                        <div class="p-4 rounded-2xl bg-cream-50 border border-cream-200 flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-terra-100 text-terra-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm text-navy-800">
+                                <strong class="block text-navy-900 mb-0.5">Tips Ramah IRT:</strong>
+                                ${currentStep.tip}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Box: Materi & Aksi Step Ini -->
+                    <div class="lg:w-96 bg-cream-50 rounded-2xl p-5 border border-cream-200 space-y-4 shrink-0">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-navy-800/70">Materi & Aset di ${currentStep.stepNum}:</h4>
+                        <div class="space-y-2.5">
+                            ${currentStep.deliverables.map(item => `
+                                <div class="p-3 rounded-xl bg-white border border-cream-200 flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-bold text-navy-900 block">${item.name}</span>
+                                        <span class="text-[11px] text-sage-600 font-medium">${item.type}</span>
+                                    </div>
+                                    <button onclick="${item.videoIndex !== undefined ? `jumpToVideo(${item.videoIndex})` : `jumpToCatalog('${item.actionFilter}')`}"
+                                        class="px-3 py-1.5 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-700 text-xs font-bold shrink-0 transition">
+                                        Buka
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="toggleStepComplete('${currentStep.id}')"
+                            class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition
+                            ${isStepDone
+                                ? 'bg-sage-100 text-sage-700 hover:bg-sage-200'
+                                : 'bg-sage-600 hover:bg-sage-700 text-white shadow-sm'}">
+                            <i data-lucide="${isStepDone ? 'check-circle-2' : 'circle-check'}" class="w-4 h-4"></i>
+                            <span>${isStepDone ? 'Step Ini Sudah Selesai' : 'Tandai Step Ini Selesai'}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            lucide.createIcons();
+        }
+
+        function selectStep(index) {
+            appState.activeStepIndex = index;
+            saveState();
+            renderRoadmap();
+        }
+
+        function toggleStepComplete(stepId) {
+            const idx = appState.completedSteps.indexOf(stepId);
+            if (idx > -1) {
+                appState.completedSteps.splice(idx, 1);
+            } else {
+                appState.completedSteps.push(stepId);
+            }
+            saveState();
+            renderRoadmap();
+        }
+
+        // --- 7. VIDEO TUTORIAL PLAYER SIMULATION & CHECKLIST ---
+        let videoSlideIndex = 0;
+        let isPlayingSim = false;
+        let simInterval = null;
+
+        function renderVideoSection() {
+            const currentVideo = videoTutorials[appState.activeVideoIndex];
+            const isVidDone = appState.completedVideos.includes(currentVideo.id);
+
+            // Playlist
+            const playlistEl = document.getElementById('video-playlist-container');
+            playlistEl.innerHTML = videoTutorials.map((vid, idx) => {
+                const active = idx === appState.activeVideoIndex;
+                const done = appState.completedVideos.includes(vid.id);
+                return `
+                    <button onclick="selectVideo(${idx})"
+                        class="w-full text-left p-4 rounded-2xl border transition flex items-start gap-3.5
+                        ${active
+                            ? 'bg-navy-900 text-white border-navy-900 shadow-sm'
+                            : 'bg-white hover:bg-cream-50 text-navy-900 border-cream-200'}">
+                        <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5
+                            ${active ? 'bg-terra-500 text-white' : (done ? 'bg-sage-100 text-sage-700' : 'bg-cream-100 text-navy-800')}">
+                            <i data-lucide="${done ? 'check' : 'play'}" class="w-4 h-4 ${!done && !active ? 'fill-navy-800' : ''}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider ${active ? 'text-terra-400' : 'text-sage-600'}">${vid.number}</span>
+                                <span class="text-[11px] font-mono ${active ? 'text-cream-200' : 'text-navy-800/60'}">${vid.duration}</span>
+                            </div>
+                            <h4 class="font-bold text-sm leading-snug line-clamp-2">${vid.title}</h4>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // Active Video Info
+            document.getElementById('video-badge').textContent = `${currentVideo.number} dari ${videoTutorials.length}`;
+            document.getElementById('video-duration').textContent = currentVideo.duration;
+            document.getElementById('active-video-title').textContent = currentVideo.title;
+            document.getElementById('active-video-desc').textContent = currentVideo.desc;
+            document.getElementById('video-resource-label').textContent = currentVideo.resourceTitle;
+
+            // Mark Video Complete Button
+            const markBtn = document.getElementById('mark-video-btn');
+            if (isVidDone) {
+                markBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-sage-200 bg-sage-50 text-sage-700 flex items-center gap-1.5 shrink-0 transition';
+                markBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Sudah Ditonton</span>`;
+            } else {
+                markBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-cream-300 bg-white hover:bg-cream-50 text-navy-900 flex items-center gap-1.5 shrink-0 transition';
+                markBtn.innerHTML = `<i data-lucide="circle" class="w-4 h-4"></i><span>Tandai Selesai</span>`;
+            }
+
+            // Checklist Praktik
+            const checklistEl = document.getElementById('video-checklist-container');
+            checklistEl.innerHTML = currentVideo.checklist.map((task, tIdx) => {
+                const taskKey = `${currentVideo.id}_${tIdx}`;
+                const checked = !!appState.checkedVideoTasks[taskKey];
+                return `
+                    <label class="flex items-start gap-2.5 cursor-pointer group select-none">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleVideoTask('${taskKey}')"
+                            class="mt-0.5 w-4 h-4 rounded border-cream-300 text-sage-600 focus:ring-sage-500 cursor-pointer">
+                        <span class="text-xs sm:text-sm transition ${checked ? 'line-through text-navy-800/45' : 'text-navy-900 group-hover:text-sage-700'}">
+                            ${task}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            renderVideoSlide();
+            lucide.createIcons();
+        }
+
+        function renderVideoSlide() {
+            const currentVideo = videoTutorials[appState.activeVideoIndex];
+            const slide = currentVideo.slides[videoSlideIndex];
+            const stage = document.getElementById('video-visual-stage');
+
+            stage.innerHTML = `
+                <div class="inline-block px-3 py-1 rounded-full bg-terra-500/20 border border-terra-400/40 text-terra-400 text-xs font-bold mb-2">
+                    ${slide.badge} (${videoSlideIndex + 1}/${currentVideo.slides.length})
+                </div>
+                <h4 class="font-serif text-lg sm:text-2xl font-bold text-white mb-2 leading-snug">${slide.heading}</h4>
+                <p class="text-xs sm:text-sm text-cream-100/85 leading-relaxed">${slide.text}</p>
+            `;
+
+            const progressPct = ((videoSlideIndex + 1) / currentVideo.slides.length) * 100;
+            document.getElementById('video-sim-progress').style.width = `${progressPct}%`;
+        }
+
+        function selectVideo(index) {
+            stopVideoSimulation();
+            appState.activeVideoIndex = index;
+            videoSlideIndex = 0;
+            saveState();
+            renderVideoSection();
+        }
+
+        function toggleVideoPlay() {
+            if (isPlayingSim) {
+                stopVideoSimulation();
+            } else {
+                isPlayingSim = true;
+                document.getElementById('video-status-text').textContent = 'Memutar simulasi materi...';
+                document.getElementById('video-play-btn').innerHTML = `<i data-lucide="pause" class="w-5 h-5 fill-white"></i>`;
+                lucide.createIcons();
+
+                simInterval = setInterval(() => {
+                    const currentVideo = videoTutorials[appState.activeVideoIndex];
+                    if (videoSlideIndex < currentVideo.slides.length - 1) {
+                        videoSlideIndex++;
+                        renderVideoSlide();
+                    } else {
+                        stopVideoSimulation();
+                        document.getElementById('video-status-text').textContent = 'Simulasi selesai! Silakan centang checklist di bawah.';
+                    }
+                }, 3200);
+            }
+        }
+
+        function stopVideoSimulation() {
+            isPlayingSim = false;
+            clearInterval(simInterval);
+            document.getElementById('video-play-btn').innerHTML = `<i data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i>`;
+            document.getElementById('video-status-text').textContent = 'Klik Play untuk lanjut simulasi';
+            lucide.createIcons();
+        }
+
+        function nextVideoSlide() {
+            const currentVideo = videoTutorials[appState.activeVideoIndex];
+            videoSlideIndex = (videoSlideIndex + 1) % currentVideo.slides.length;
+            renderVideoSlide();
+        }
+
+        function seekSimulation(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const ratio = (event.clientX - rect.left) / rect.width;
+            const currentVideo = videoTutorials[appState.activeVideoIndex];
+            videoSlideIndex = Math.min(currentVideo.slides.length - 1, Math.floor(ratio * currentVideo.slides.length));
+            renderVideoSlide();
+        }
+
+        function toggleVideoTask(taskKey) {
+            appState.checkedVideoTasks[taskKey] = !appState.checkedVideoTasks[taskKey];
+            saveState();
+            renderVideoSection();
+        }
+
+        function toggleCurrentVideoComplete() {
+            const vidId = videoTutorials[appState.activeVideoIndex].id;
+            const idx = appState.completedVideos.indexOf(vidId);
+            if (idx > -1) {
+                appState.completedVideos.splice(idx, 1);
+            } else {
+                appState.completedVideos.push(vidId);
+            }
+            saveState();
+            renderVideoSection();
+        }
+
+        function openVideoResourceModal() {
+            const currentVideo = videoTutorials[appState.activeVideoIndex];
+            openCustomModal({
+                title: currentVideo.resourceTitle,
+                category: `File Pendukung • ${currentVideo.number}`,
+                colorClass: 'bg-sage-600',
+                desc: `File pendukung ini disiapkan khusus untuk memudahkan Bunda mempraktikkan materi "${currentVideo.title}" langsung dari HP.`,
+                includes: currentVideo.checklist,
+                copyText: `Checklist Praktik ${currentVideo.number}: ${currentVideo.checklist.join(' | ')}`
+            });
+        }
+
+        // --- 8. RENDER KATALOG PRODUK DIGITAL ---
+        const categories = ['Semua', 'E-Book Panduan', 'Worksheet Anak', 'Planner & Rumah Tangga', 'Template Desain'];
+
+        function renderCatalog() {
+            // Render Filter Buttons
+            const filterContainer = document.getElementById('catalog-filters');
+            filterContainer.innerHTML = categories.map(cat => {
+                const active = appState.selectedCategory === cat;
+                return `
+                    <button onclick="filterCatalog('${cat}')"
+                        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition
+                        ${active
+                            ? 'bg-navy-900 text-white shadow-xs'
+                            : 'bg-white hover:bg-cream-100 text-navy-800 border border-cream-200'}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            // Filter Items
+            const filtered = appState.selectedCategory === 'Semua'
+                ? digitalProducts
+                : digitalProducts.filter(p => p.category === appState.selectedCategory);
+
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = filtered.map(prod => `
+                <div class="bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+                    <div>
+                        <!-- Aesthetic Top Card Banner -->
+                        <div class="${prod.colorClass} p-5 text-white relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-4 relative z-10">
+                                <span class="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-xs text-[11px] font-bold">
+                                    ${prod.badge}
+                                </span>
+                                <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                                    <i data-lucide="${prod.icon}" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold leading-snug relative z-10">${prod.title}</h3>
+                            <div class="absolute -bottom-8 -right-8 w-28 h-28 bg-white/10 rounded-full pointer-events-none"></div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-600 block mb-1.5">${prod.category}</span>
+                            <p class="text-xs sm:text-sm text-navy-800/80 leading-relaxed line-clamp-3">${prod.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="px-5 pb-5 pt-2">
+                        <button onclick="openProductModal('${prod.id}')"
+                            class="w-full py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-terra-500 hover:text-white text-navy-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                            <span>Lihat Detail & Akses File</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterCatalog(category) {
+            appState.selectedCategory = category;
+            renderCatalog();
+        }
+
+        // --- 9. NAVIGATION HELPERS ---
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function jumpToVideo(videoIndex) {
+            selectVideo(videoIndex);
+            scrollToSection('tutorial');
+        }
+
+        function jumpToCatalog(categoryFilter) {
+            filterCatalog(categoryFilter);
+            scrollToSection('katalog');
+        }
+
+        // --- 10. MODAL HANDLERS ---
+        let activeModalData = null;
+
+        function openProductModal(productId) {
+            const product = digitalProducts.find(p => p.id === productId);
+            if (!product) return;
+            openCustomModal(product);
+        }
+
+        function openCustomModal(data) {
+            activeModalData = data;
+            const modal = document.getElementById('product-modal');
+            const banner = document.getElementById('modal-banner');
+
+            banner.className = `p-6 text-white relative ${data.colorClass || 'bg-sage-600'}`;
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+
+            document.getElementById('modal-includes').innerHTML = data.includes.map(inc => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                    <span>${inc}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-toast').classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showModalToast(message) {
+            const toast = document.getElementById('modal-toast');
+            document.getElementById('modal-toast-text').textContent = message;
+            toast.classList.remove('hidden');
+        }
+
+        function simulateDownload() {
+            if (!activeModalData) return;
+            showModalToast(`Tautan akses "${activeModalData.title}" siap digunakan! Silakan simpan ke Google Drive / Canva Bunda.`);
+        }
+
+        function copyProductTemplate() {
+            if (!activeModalData || !activeModalData.copyText) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = activeModalData.copyText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showModalToast('Teks deskripsi promosi berhasil disalin! Tinggal tempel di caption / toko Bunda.');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('product-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateProgressUI();
+            renderRoadmap();
+            renderVideoSection();
+            renderCatalog();
+        });
+    </script>
+</body>
+</html>
